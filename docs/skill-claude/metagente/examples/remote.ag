@@ -1,0 +1,16 @@
+# Two remote A2A agents, with their addresses in metagente.toml, and a model that writes the answer.
+# Serve the others first, each in its own terminal:
+#   metagente serve researcher.ag --a2a 8081
+#   metagente serve editor.ag --a2a 8082
+# Run: metagente run remote.ag brief city=Lisbon
+agent Concierge
+  goal "Give a visitor a short briefing about a city"
+  remote Researcher at @parameters.researcher_address
+  remote Editor at @parameters.editor_address
+  accepts brief city        # a short briefing about a city
+  on brief
+    if not city
+      fail "I need a city"
+    facts = Researcher.research city: city within 300 seconds
+    draft = think "Write a friendly briefing of three lines for a visitor to {city}, using only these facts:\n{facts}"
+    reply Editor.polish text: draft within 120 seconds

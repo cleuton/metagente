@@ -1,0 +1,34 @@
+# Settings for the examples in this folder. Run metagente from this folder so that it finds this file.
+[version]
+minimum = "0.1.5"
+
+# The model of a `think` without `using`.
+[llm]
+provider = "anthropic"
+model = "claude-sonnet-5-5"
+api_key_env = "ANTHROPIC_API_KEY"    # the NAME of the variable that holds the key, never the key
+
+# Named models, chosen with: think "..." using fast
+[llm.fast]
+provider = "anthropic"
+model_env = "FAST_MODEL"             # the NAME of a variable that holds the model name
+api_key_env = "FAST_KEY"
+
+[llm.strong]
+provider = "openai"
+model_env = "STRONG_MODEL"
+api_key_env = "STRONG_KEY"
+
+[runtime]
+timeout_seconds = 30
+think_max_steps = 10
+
+[serve]
+a2a_port = 8080
+bind = "127.0.0.1"
+
+[parameters]
+calc_command = ".venv/bin/python server.py"
+researcher_address = "http://127.0.0.1:8081"
+editor_address = "http://127.0.0.1:8082"
+polish_prompt = "Rewrite this text so that it is clear and short, and reply only with the new text:\n{text}"

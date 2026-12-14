@@ -57,6 +57,15 @@ cargo build --release
 target/release/metagente run examples/clock.ag now
 ```
 
+## Create agents with Claude Code
+
+You can also create Metagente agents with [Claude Code](https://claude.com/claude-code). This repository has a
+**Metagente skill** that teaches Claude Code the language: you describe what the agent has to do, and it writes the
+`.ag` files and `metagente.toml`, checks them with `metagente check` and fixes what the check points out.
+
+**[Read the Metagente skill guide](docs/metagente-skill-guide.md)**: how to install the skill, and how to go from a
+specification to running agents with GitHub Spec Kit.
+
 ## Write your own tools in Python, TypeScript, Go and Java
 
 An agent can call a **tool**: a small program, written in any language, that does one job. Metagente has no database,
@@ -537,6 +546,7 @@ agent over A2A, and the Researcher reads a web page through an MCP tool. Both us
 | Topic | Where |
 |-------|-------|
 | Tutorial, step by step | [docs/tutorial.md](docs/tutorial.md) |
+| Metagente skill for Claude Code: generate agents from a specification | [docs/metagente-skill-guide.md](docs/metagente-skill-guide.md) |
 | Programming guide (if, loops, results) | [docs/guide.md](docs/guide.md) |
 | Language syntax, including multi-line text and parameters (new in 0.1.2) | [docs/syntax.md](docs/syntax.md) |
 | Samples | [samples/](samples/) |

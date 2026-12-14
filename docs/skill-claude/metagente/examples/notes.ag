@@ -1,0 +1,34 @@
+# Built in tools (file, state, clock), a choice, a loop, and text put together.
+# `tool state` is the memory of the running process: it is kept between requests while `metagente serve`
+# runs, and it is gone after each `metagente run`. What must last goes in a file.
+# Run: metagente run notes.ag add text="buy milk"
+#      metagente run notes.ag last            (after an `add`: it reads the file)
+#      metagente run notes.ag topics
+agent Notes
+  goal "Keep short notes in a folder"
+  tool file "data/"         # only the data folder
+  tool state
+  tool clock
+  accepts add text          # save a note
+  accepts last              # show the last note saved
+  accepts topics            # show a fixed list of topics, one per line
+  on add
+    if not text
+      fail "I need the text of the note"
+    now = clock.now
+    file.write path: "data/last-note.txt" text: "{now.text}\n{text}"
+    state.set key: "last" value: text
+    kept = state.get key: "last"
+    reply "Saved at {now.text}: {kept}"
+  on last
+    note = state.get key: "last"
+    saved = file.read path: "data/last-note.txt"
+    if note is nothing
+      reply "From the file:\n{saved}"
+    otherwise
+      reply "From memory: {note}\nFrom the file:\n{saved}"
+  on topics
+    report = "Topics:"
+    for topic in ["home", "work", "study"]
+      report = "{report}\n- {topic}"
+    reply report

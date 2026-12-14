@@ -58,6 +58,15 @@ cargo build --release
 target/release/metagente run examples/clock.ag now
 ```
 
+## Crie agentes com o Claude Code
+
+Você também pode criar agentes Metagente com o [Claude Code](https://claude.com/claude-code). Este repositório tem uma
+**skill Metagente** que ensina a linguagem ao Claude Code: você descreve o que o agente precisa fazer, e ele escreve os
+arquivos `.ag` e o `metagente.toml`, confere com `metagente check` e corrige o que a verificação apontar.
+
+**[Leia o guia da skill Metagente](docs/metagente-skill-guia-pt-BR.md)**: como instalar a skill e como ir de uma
+especificação até os agentes rodando, com o GitHub Spec Kit.
+
 ## Escreva suas próprias ferramentas em Python, TypeScript, Go e Java
 
 Um agente pode chamar uma **ferramenta**: um pequeno programa, escrito em qualquer linguagem, que faz uma tarefa. O
@@ -543,6 +552,7 @@ A documentação em `docs/` e os READMEs dos exemplos estão em inglês.
 | Tópico | Onde |
 |--------|------|
 | Tutorial, passo a passo | [docs/tutorial.md](docs/tutorial.md) |
+| Skill Metagente para o Claude Code: gere agentes a partir de uma especificação (em português) | [docs/metagente-skill-guia-pt-BR.md](docs/metagente-skill-guia-pt-BR.md) |
 | Guia de programação (if, laços, resultados) | [docs/guide.md](docs/guide.md) |
 | Sintaxe da linguagem, incluindo texto com várias linhas e parâmetros (novo na 0.1.2) | [docs/syntax.md](docs/syntax.md) |
 | Exemplos | [samples/](samples/) |

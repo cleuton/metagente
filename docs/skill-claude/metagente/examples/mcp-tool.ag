@@ -1,0 +1,16 @@
+# An MCP tool. The command that starts the tool server is in metagente.toml, so the agent does not change
+# from one computer to another. The server here offers `mean` and `scale`, each answering {"result": ...}.
+# `metagente run` sends text only, so the lists are written in the agent.
+# Run: metagente run mcp-tool.ag go
+agent Vectors
+  goal "Do simple vector math with a tool written in another language"
+  tool calc from mcp @parameters.calc_command
+  accepts go
+  accepts average values    # a list of numbers
+  on go
+    m = calc.mean values: [2, 4, 4, 4, 5, 5, 7, 9] within 60 seconds
+    s = calc.scale values: [1, 2, 3] factor: 2
+    reply "mean {m.result}, doubled {s.result}"
+  on average
+    r = calc.mean values: values
+    reply r.result

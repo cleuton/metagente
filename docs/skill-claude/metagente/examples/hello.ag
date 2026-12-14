@@ -1,0 +1,9 @@
+# The smallest agent: one message, one reply.
+# Run: metagente run hello.ag greet name=World
+agent Hello
+  goal "Say hello to someone"
+  accepts greet name        # the name of the person to greet
+  on greet
+    if not name
+      fail "I need a name"
+    reply "Hello, {name}!"

@@ -1,0 +1,22 @@
+# think: a one-line prompt, a many-line prompt, a prompt from metagente.toml, and named models (0.1.5).
+# Needs [llm], [llm.fast] and [llm.strong] in metagente.toml, and their key variables set in the terminal.
+# Run: metagente run thinker.ag ask question="Why is the sky blue?"
+#      metagente run thinker.ag review resume="Ten years of Rust..."
+agent Thinker
+  goal "Answer questions and review resumes with a language model"
+  accepts ask question      # a question to answer
+  accepts review resume     # the text of a resume
+  accepts polish text       # a text to rewrite
+  on ask
+    if not question
+      fail "I need a question"
+    short = think "Rewrite as a short search query: {question}" using fast
+    reply think "Answer this well: {short}" using strong
+  on review
+    reply think """You are a technical recruiter.
+Read the resume below and list its three strongest points.
+
+Resume:
+{resume}"""
+  on polish
+    reply think @parameters.polish_prompt

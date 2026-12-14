@@ -1,0 +1,17 @@
+# The http tool: a record with status, text and json, and nested choices.
+# Run: metagente run web.ag status url=https://example.org
+agent Web
+  goal "Look at a web address and say what came back"
+  tool http
+  accepts status url        # the address to look at
+  on status
+    if not url
+      fail "I need an address"
+    page = http.get url: url within 20 seconds
+    if page.status is 200
+      reply "OK, the page says:\n{page.text}"
+    otherwise
+      if page.status is more than 499
+        reply "The server failed with status {page.status}"
+      otherwise
+        reply "Not available: status {page.status}"

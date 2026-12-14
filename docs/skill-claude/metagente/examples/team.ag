@@ -1,0 +1,29 @@
+# Several agents in one file, joined with link. A linked agent's reply is the value the caller gets.
+# Run: metagente run team.ag plan --agent Planner
+#      metagente run team.ag ask city=Lisbon --agent Weather
+agent Weather
+  goal "Answer questions about the weather"
+  accepts ask city          # the city to look up
+  on ask
+    if city is "Lisbon"
+      reply "sunny"
+    otherwise
+      reply "rainy"
+
+agent Planner
+  goal "Plan a trip using the weather of several cities"
+  link Weather
+  tool state
+  accepts plan              # a weather report for three cities
+  on plan
+    report = "Weather report:"
+    for city in ["Lisbon", "Porto", "Faro"]
+      answer = Weather.ask city: city
+      report = "{report}\n- {city}: {answer}"
+      if answer is "sunny"
+        state.set key: "last-sunny" value: city
+    last = state.get key: "last-sunny"
+    if last is nothing
+      reply "{report}\nNo sunny city."
+    otherwise
+      reply "{report}\nLast sunny city: {last}"
